@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil Estratégico de Cliente Potencial</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#e3f2fd,#fce4ec,#e8f5e9);
+    overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:70px 20px;
+    animation: fadeDown 1s ease;
+}
+
+header h1{
+    font-size:3rem;
+    color:#1976d2;
+}
+
+header p{
+    font-size:1.2rem;
+    color:#555;
+}
+
+/* CONTENEDOR */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding-bottom:60px;
+}
+
+/* TARJETAS */
+.card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    margin:20px 0;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:0.4s ease;
+    animation: fadeUp 1s ease;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.12);
+}
+
+.card h2{
+    color:#1565c0;
+    margin-bottom:15px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+/* INPUT EDITABLE */
+.editable{
+    background:#f1f8ff;
+    padding:8px;
+    border-radius:8px;
+    border:2px solid #90caf9;
+}
+
+/* BOTONES */
+.btn{
+    display:inline-block;
+    padding:12px 25px;
+    background: linear-gradient(90deg,#42a5f5,#ec407a);
+    color:white;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:600;
+    transition:0.4s ease;
+    cursor:pointer;
+    border:none;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* BARRAS */
+.progress{
+    background:#eee;
+    border-radius:30px;
+    overflow:hidden;
+    margin:10px 0;
+}
+
+.progress-bar{
+    height:15px;
+    background: linear-gradient(90deg,#42a5f5,#66bb6a);
+    width:0;
+    transition:2s ease;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:30px;
+    color:#777;
+}
+
+/* ANIMACIONES */
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Perfil Estratégico de Cliente Potencial</h1>
+    <p>Análisis Comercial Interactivo</p>
+</header>
+
+<div class="container">
+
+<!-- INFORMACIÓN EDITABLE -->
+<div class="card">
+<h2>Información General (Editable)</h2>
+<p><strong>Nombre:</strong> <input class="editable" id="nombre" value="Carlos Mendoza"></p>
+<p><strong>Edad:</strong> <input class="editable" id="edad" value="32"></p>
+<p><strong>Ubicación:</strong> <input class="editable" id="ubicacion" value="Puebla, México"></p>
+<p><strong>Profesión:</strong> <input class="editable" id="profesion" value="Ingeniero en Sistemas"></p>
+</div>
+
+<!-- PERFIL PSICOGRÁFICO -->
+<div class="grid">
+<div class="card">
+<h2>Necesidades</h2>
+<p>Optimizar procesos, automatizar tareas y reducir costos operativos.</p>
+</div>
+
+<div class="card">
+<h2>Intereses</h2>
+<p>Tecnología, innovación, herramientas digitales y eficiencia empresarial.</p>
+</div>
+
+<div class="card">
+<h2>Puntos de Dolor</h2>
+<p>Procesos manuales, baja productividad y falta de integración tecnológica.</p>
+</div>
+
+<div class="card">
+<h2>Objetivos</h2>
+<p>Escalar su negocio mediante soluciones tecnológicas modernas.</p>
+</div>
+</div>
+
+<!-- NIVEL DE INTERÉS -->
+<div class="card">
+<h2>Nivel de Interés en el Producto</h2>
+
+<p>Interés Tecnológico</p>
+<div class="progress"><div class="progress-bar" id="bar1"></div></div>
+
+<p>Capacidad de Inversión</p>
+<div class="progress"><div class="progress-bar" id="bar2"></div></div>
+
+<p>Probabilidad de Compra</p>
+<div class="progress"><div class="progress-bar" id="bar3"></div></div>
+
+<button class="btn" onclick="animarBarras()">Analizar Cliente</button>
+</div>
+
+<!-- PROPUESTA -->
+<div class="card" style="text-align:center;">
+<h2>Propuesta Personalizada</h2>
+<p>Desarrollar una solución adaptada a sus necesidades específicas, con implementación rápida y soporte continuo.</p>
+<button class="btn" onclick="mostrarResumen()">Generar Resumen</button>
+<p id="resumen" style="margin-top:20px;font-weight:600;color:#1565c0;"></p>
+</div>
+
+</div>
+
+<footer>
+© 2026 Análisis Profesional de Cliente Potencial
+</footer>
+
+<script>
+function animarBarras(){
+    document.getElementById("bar1").style.width="85%";
+    document.getElementById("bar2").style.width="70%";
+    document.getElementById("bar3").style.width="90%";
+}
+
+function mostrarResumen(){
+    let nombre = document.getElementById("nombre").value;
+    let profesion = document.getElementById("profesion").value;
+
+    document.getElementById("resumen").innerText =
+    nombre + " es un cliente potencial con alto interés tecnológico. Como " + profesion +
+    ", busca soluciones innovadoras que mejoren su productividad y optimicen sus procesos.";
+}
+</script>
+
+</body>
+</html>
